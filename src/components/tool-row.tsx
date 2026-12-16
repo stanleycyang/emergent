@@ -27,7 +27,10 @@ export function ToolRow({
 }: ToolRowProps) {
   const isBoosted = status === "boosted";
   const isNew =
-    launchedAt && Date.now() - new Date(launchedAt).getTime() < 24 * 60 * 60 * 1000;
+    launchedAt &&
+    // Launch recency is relative to request time.
+    // eslint-disable-next-line react-hooks/purity
+    Date.now() - new Date(launchedAt).getTime() < 24 * 60 * 60 * 1000;
 
   const pricingColors = {
     free: "text-[#10B981]",

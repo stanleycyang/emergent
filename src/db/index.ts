@@ -7,7 +7,8 @@ let _db: ReturnType<typeof drizzle> | null = null;
 
 function getDb() {
   if (!_db) {
-    // Dynamic import to avoid static initialization
+    // Dynamic require so the postgres client is not initialized at module load.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const postgres = require("postgres");
     const client = postgres(process.env.DATABASE_URL!, {
       prepare: false, // Required for Supabase PgBouncer (port 6543)
